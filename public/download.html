@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Merci pour ton achat — PSD Market</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>✅ Paiement confirmé</h1>
+    <p>Merci pour ton achat !</p>
+  </header>
+  <main style="text-align:center;">
+    <p>Ton téléchargement va démarrer automatiquement...</p>
+    <p id="fallback" class="hidden">
+      <a class="btn" id="dlLink">Cliquer ici pour télécharger</a>
+    </p>
+    <p><a href="/">← Retour à la galerie</a></p>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("session_id");
+    const fileId = params.get("file_id");
+    if (sessionId && fileId) {
+      const url = `/api/download-paid?session_id=${sessionId}&file_id=${fileId}`;
+      document.getElementById("dlLink").href = url;
+      document.getElementById("fallback").classList.remove("hidden");
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — PSD Market</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🔐 Espace administrateur</h1>
+    <p>Ajoute, gère et supprime tes fichiers PSD</p>
+  </header>
+
+  <div class="admin-wrap">
+    <div id="loginBox" class="login-box">
+      <label>Mot de passe admin</label>
+      <input type="password" id="password" placeholder="••••••••" />
+      <div class="row">
+        <button class="btn" id="loginBtn">Se connecter</button>
+      </div>
+      <p id="loginMsg" class="msg"></p>
+    </div>
+
+    <div id="uploadBox" class="upload-box hidden">
+      <h3>Ajouter un nouveau fichier PSD</h3>
+      <label>Titre</label>
+      <input type="text" id="title" placeholder="Ex : Flyer Mariage Moderne" />
+
+      <label>Description</label>
+      <textarea id="description" placeholder="Décris brièvement le fichier..."></textarea>
+
+      <label>Type</label>
+      <select id="isFree">
+        <option value="true">Gratuit</option>
+        <option value="false">Payant</option>
+      </select>
+
+      <div id="priceRow" class="hidden">
+        <label>Prix (en USD, ex : 5.00)</label>
+        <input type="number" id="price" min="0" step="0.01" placeholder="5.00" />
+      </div>
+
+      <label>Fichier PSD</label>
+      <input type="file" id="psdFile" accept=".psd" />
+
+      <label>Image de prévisualisation (optionnel, JPG/PNG)</label>
+      <input type="file" id="previewFile" accept="image/*" />
+
+      <div class="row">
+        <button class="btn" id="uploadBtn">Publier le fichier</button>
+      </div>
+      <p id="uploadMsg" class="msg"></p>
+    </div>
+
+    <div id="listBox" class="upload-box hidden">
+      <h3>Fichiers publiés</h3>
+      <div id="adminList"></div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
